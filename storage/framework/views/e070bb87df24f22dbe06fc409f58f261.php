@@ -59,7 +59,7 @@
                     Tentang Kami
                 </a>
                 <?php if(auth()->guard()->check()): ?>
-                    <?php if(auth()->user()->isRole('donor')): ?>
+                    <?php if((auth()->user()->isRole('user') || auth()->user()->isRole('donor'))): ?>
                         <a href="<?php echo e(route('donor.history')); ?>"
                            class="rounded-lg px-4 py-2 text-sm font-medium transition hover:bg-emerald-50 hover:text-emerald-700 <?php echo e(request()->routeIs('donor.history') ? 'bg-emerald-50 text-emerald-700 font-semibold' : 'text-slate-600'); ?>">
                             Riwayat
@@ -104,7 +104,7 @@
                                 <p class="text-sm font-semibold text-slate-800 truncate"><?php echo e(auth()->user()->name); ?></p>
                                 <p class="text-xs text-slate-500 truncate"><?php echo e(auth()->user()->email); ?></p>
                             </div>
-                            <?php if(auth()->user()->isRole('donor')): ?>
+                            <?php if((auth()->user()->isRole('user') || auth()->user()->isRole('donor'))): ?>
                                 <a href="<?php echo e(route('donor.profile')); ?>" class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-600 hover:bg-emerald-50 hover:text-emerald-700">
                                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                                     Profil Saya
@@ -118,7 +118,7 @@
                                     Pengaturan
                                 </a>
                             <?php elseif(auth()->user()->isRole('admin')): ?>
-                                <a href="<?php echo e(route('dashboard')); ?>" class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-600 hover:bg-emerald-50 hover:text-emerald-700">
+                                <a href="<?php echo e(route('admin.dashboard')); ?>" class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-600 hover:bg-emerald-50 hover:text-emerald-700">
                                     🛡️ Admin Panel
                                 </a>
                             <?php elseif(auth()->user()->isRole('fundraiser')): ?>
@@ -127,7 +127,7 @@
                                 </a>
                             <?php endif; ?>
                             <div class="border-t border-slate-100 mt-1">
-                                <form method="post" action="<?php echo e(route('logout')); ?>">
+                                <form method="post" action="<?php echo e(auth()->user()->isRole('admin') ? route('admin.logout') : route('logout')); ?>">
                                     <?php echo csrf_field(); ?>
                                     <button class="w-full rounded-b-2xl px-4 py-2.5 text-left text-sm text-red-500 hover:bg-red-50 flex items-center gap-2">
                                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
@@ -160,7 +160,7 @@
                 <a href="<?php echo e(route('campaigns.index')); ?>" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">📋 Campaign</a>
                 <a href="<?php echo e(route('about')); ?>" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">ℹ️ Tentang Kami</a>
                 <?php if(auth()->guard()->check()): ?>
-                    <?php if(auth()->user()->isRole('donor')): ?>
+                    <?php if((auth()->user()->isRole('user') || auth()->user()->isRole('donor'))): ?>
                         <a href="<?php echo e(route('donor.history')); ?>" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">📜 Riwayat Donasi</a>
                         <a href="<?php echo e(route('donor.profile')); ?>" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">👤 Profil Saya</a>
                     <?php endif; ?>

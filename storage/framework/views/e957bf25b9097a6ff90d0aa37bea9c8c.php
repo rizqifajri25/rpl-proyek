@@ -1,0 +1,2 @@
+<p>Halo <?php echo e($certificate->donation->donor_name); ?>,</p><p>Sertifikat donasi Anda terlampir pada email ini. Terima kasih telah berdonasi melalui Sumsel Peduli.</p>
+<?php /**PATH D:\projek-rpl\projek-rpl-master\projek-rpl-master\resources\views/mail/certificate-issued.blade.php ENDPATH**/ ?>

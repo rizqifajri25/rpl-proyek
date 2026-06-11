@@ -1,4 +1,6 @@
-<?php $__env->startSection('page-title', 'Verifikasi Donasi'); ?>
+
+
+<?php $__env->startSection('page-title', 'Dashboard Admin'); ?>
 
 <?php $__env->startSection('content'); ?>
 <?php
@@ -245,7 +247,7 @@
 
                         </span>
 
-                        <?php if($donation->proof): ?>
+                        <?php if($donation->proof && $donation->proof->file_size > 0): ?>
                             <a
                                 class="font-semibold text-brand-700"
                                 href="<?php echo e(Storage::url($donation->proof->file_path)); ?>"
