@@ -59,7 +59,7 @@
                     Tentang Kami
                 </a>
                 @auth
-                    @if(auth()->user()->isRole('donor'))
+                    @if((auth()->user()->isRole('user') || auth()->user()->isRole('donor')))
                         <a href="{{ route('donor.history') }}"
                            class="rounded-lg px-4 py-2 text-sm font-medium transition hover:bg-emerald-50 hover:text-emerald-700 {{ request()->routeIs('donor.history') ? 'bg-emerald-50 text-emerald-700 font-semibold' : 'text-slate-600' }}">
                             Riwayat
@@ -103,7 +103,7 @@
                                 <p class="text-sm font-semibold text-slate-800 truncate">{{ auth()->user()->name }}</p>
                                 <p class="text-xs text-slate-500 truncate">{{ auth()->user()->email }}</p>
                             </div>
-                            @if(auth()->user()->isRole('donor'))
+                            @if((auth()->user()->isRole('user') || auth()->user()->isRole('donor')))
                                 <a href="{{ route('donor.profile') }}" class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-600 hover:bg-emerald-50 hover:text-emerald-700">
                                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                                     Profil Saya
@@ -117,7 +117,7 @@
                                     Pengaturan
                                 </a>
                             @elseif(auth()->user()->isRole('admin'))
-                                <a href="{{ route('dashboard') }}" class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-600 hover:bg-emerald-50 hover:text-emerald-700">
+                                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-600 hover:bg-emerald-50 hover:text-emerald-700">
                                     🛡️ Admin Panel
                                 </a>
                             @elseif(auth()->user()->isRole('fundraiser'))
@@ -126,7 +126,7 @@
                                 </a>
                             @endif
                             <div class="border-t border-slate-100 mt-1">
-                                <form method="post" action="{{ route('logout') }}">
+                                <form method="post" action="{{ auth()->user()->isRole('admin') ? route('admin.logout') : route('logout') }}">
                                     @csrf
                                     <button class="w-full rounded-b-2xl px-4 py-2.5 text-left text-sm text-red-500 hover:bg-red-50 flex items-center gap-2">
                                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
@@ -159,7 +159,7 @@
                 <a href="{{ route('campaigns.index') }}" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">📋 Campaign</a>
                 <a href="{{ route('about') }}" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">ℹ️ Tentang Kami</a>
                 @auth
-                    @if(auth()->user()->isRole('donor'))
+                    @if((auth()->user()->isRole('user') || auth()->user()->isRole('donor')))
                         <a href="{{ route('donor.history') }}" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">📜 Riwayat Donasi</a>
                         <a href="{{ route('donor.profile') }}" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">👤 Profil Saya</a>
                     @endif

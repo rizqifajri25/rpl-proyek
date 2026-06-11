@@ -38,7 +38,7 @@ Route::middleware(['auth', 'throttle:120,1'])->group(function () {
         ->name('certificates.download');
  
     // Rute Donor
-    Route::middleware('role:donor')->prefix('donor')->name('donor.')->group(function () {
+    Route::middleware('role:user,donor')->prefix('donor')->name('donor.')->group(function () {
         Route::get('/profile', [DonorController::class, 'profile'])->name('profile');
         Route::get('/history', [DonorController::class, 'history'])->name('history');
         Route::get('/settings', [DonorController::class, 'settings'])->name('settings');
@@ -74,11 +74,22 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', AdminDashboardController::class)->name('dashboard');
  
         Route::get('campaigns', [CampaignVerificationController::class, 'index'])->name('campaigns.index');
+        Route::get('campaigns/create', [CampaignVerificationController::class, 'create'])->name('campaigns.create');
+        Route::post('campaigns', [CampaignVerificationController::class, 'store'])->name('campaigns.store');
+        Route::get('campaigns/{campaign}/edit', [CampaignVerificationController::class, 'edit'])->name('campaigns.edit');
+        Route::put('campaigns/{campaign}', [CampaignVerificationController::class, 'update'])->name('campaigns.update');
+        Route::delete('campaigns/{campaign}', [CampaignVerificationController::class, 'destroy'])->name('campaigns.destroy');
         Route::patch('campaigns/{campaign}/verify', [CampaignVerificationController::class, 'verify'])->name('campaigns.verify');
  
         Route::get('donations', [DonationVerificationController::class, 'index'])->name('donations.index');
         Route::patch('donations/{donation}/verify', [DonationVerificationController::class, 'verify'])->name('donations.verify');
  
+        Route::get('certificates', [CertificateController::class, 'index'])->name('certificates.index');
+        Route::view('reports', 'admin.placeholder', ['pageTitle' => 'Laporan', 'pageDescription' => 'Ringkasan laporan transparansi dan net-worth campaign.'])->name('reports.index');
+        Route::view('users', 'admin.placeholder', ['pageTitle' => 'Pengguna', 'pageDescription' => 'Halaman pengelolaan user, fundraiser, dan admin.'])->name('users.index');
+        Route::view('settings', 'admin.placeholder', ['pageTitle' => 'Pengaturan', 'pageDescription' => 'Halaman pengaturan platform dan konfigurasi notifikasi.'])->name('settings.index');
+        Route::post('certificates/donations/{donation}/generate', [CertificateController::class, 'generate'])->name('certificates.generate');
+        Route::post('certificates/{certificate}/regenerate', [CertificateController::class, 'regenerate'])->name('certificates.regenerate');
         Route::post('certificates/{certificate}/email', [CertificateController::class, 'email'])
             ->name('certificates.email');
     });
