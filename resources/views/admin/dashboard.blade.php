@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('page-title', 'Verifikasi Donasi')
+@section('page-title', 'Dashboard Admin')
 
 @section('content')
 @php
@@ -163,7 +163,7 @@
                             {{ $donation->proof?->bank_name }} · {{ $donation->proof?->account_name }}
                         </span>
 
-                        @if($donation->proof)
+                        @if($donation->proof && $donation->proof->file_size > 0)
                             <a
                                 class="font-semibold text-brand-700"
                                 href="{{ Storage::url($donation->proof->file_path) }}"

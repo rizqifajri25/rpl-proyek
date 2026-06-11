@@ -48,7 +48,7 @@
                     <label for="role" class="block text-sm font-semibold text-slate-700 mb-1.5">Daftar Sebagai</label>
                     <select id="role" name="role"
                             class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-700 outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 transition">
-                        <option value="donor" {{ old('role') === 'donor' ? 'selected' : '' }}>💚 Donatur — Ingin Berdonasi</option>
+                        <option value="user" {{ in_array(old('role', 'user'), ['user', 'donor'], true) ? 'selected' : '' }}>💚 Donatur — Ingin Berdonasi</option>
                         <option value="fundraiser" {{ old('role') === 'fundraiser' ? 'selected' : '' }}>📋 Fundraiser — Ingin Menggalang Dana</option>
                     </select>
                     @error('role')

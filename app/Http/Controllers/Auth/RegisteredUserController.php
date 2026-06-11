@@ -30,14 +30,14 @@ class RegisteredUserController extends Controller
             'name'     => ['required', 'string', 'max:120'],
             'email'    => ['required', 'email', 'max:180', 'unique:users'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            'role'     => ['required', 'in:donor,fundraiser'],
+            'role'     => ['required', 'in:user,donor,fundraiser'],
         ]);
  
         $user = User::create([
             'name'     => strip_tags($data['name']),
             'email'    => $data['email'],
             'password' => Hash::make($data['password']),
-            'role_id'  => Role::where('slug', $data['role'])->value('id'),
+            'role_id'  => Role::where('slug', $data['role'] === 'donor' ? 'user' : $data['role'])->value('id'),
         ]);
  
         // event(new Registered($user));

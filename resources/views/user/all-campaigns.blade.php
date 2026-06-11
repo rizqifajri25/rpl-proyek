@@ -212,66 +212,12 @@
         </div>
     </article>
     @empty
-    {{-- Tampilkan dummy campaigns jika tidak ada data real --}}
-    @foreach($dummyAllCampaigns as $dummy)
-    <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
-        <div class="relative h-48 overflow-hidden">
-            <img src="{{ $dummy['img'] }}"
-                 alt="{{ $dummy['title'] }}"
-                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                 onerror="this.src='https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=500&h=280&fit=crop'">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
-            <span class="absolute left-3 top-3 rounded-full {{ $dummy['days_color'] }} px-3 py-1 text-xs font-bold text-white shadow">{{ $dummy['days'] }}</span>
-            <span class="absolute right-3 top-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700 backdrop-blur-sm">{{ $dummy['category'] }}</span>
-            <p class="absolute inset-x-3 bottom-3 line-clamp-1 text-sm font-bold text-white drop-shadow">{{ $dummy['title'] }}</p>
+        <div class="col-span-full rounded-3xl border border-slate-200 bg-white p-10 text-center shadow-sm">
+            <p class="text-4xl">🔎</p>
+            <h2 class="mt-3 text-xl font-extrabold text-slate-900">Campaign tidak ditemukan</h2>
+            <p class="mt-2 text-slate-500">Coba gunakan kata kunci judul yang berbeda atau hapus filter kategori.</p>
+            <a href="{{ route('campaigns.index') }}" class="mt-4 inline-flex rounded-xl bg-emerald-600 px-4 py-2 font-bold text-white">Lihat Semua Campaign</a>
         </div>
-
-        <div class="flex flex-1 flex-col p-5">
-            <div class="mb-3 flex items-center gap-2">
-                <div class="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-700">
-                    {{ strtoupper(substr($dummy['fundraiser'], 0, 1)) }}
-                </div>
-                <span class="text-xs font-semibold text-slate-600 truncate">{{ $dummy['fundraiser'] }}</span>
-                <svg class="h-3.5 w-3.5 text-blue-500 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                </svg>
-            </div>
-
-            <h3 class="line-clamp-2 text-base font-bold text-slate-800 leading-snug mb-2">{{ $dummy['title'] }}</h3>
-            <p class="line-clamp-2 text-sm text-slate-500 leading-relaxed mb-4">{{ $dummy['desc'] }}</p>
-
-            <div class="mb-4">
-                <div class="mb-1.5 flex justify-between text-xs">
-                    <span class="font-semibold text-emerald-600">{{ $dummy['percent'] }}% tercapai</span>
-                    <span class="text-slate-400">{{ number_format($dummy['donors']) }} donatur</span>
-                </div>
-                <div class="h-2 overflow-hidden rounded-full bg-slate-100">
-                    <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400"
-                         style="width: {{ $dummy['percent'] }}%"></div>
-                </div>
-            </div>
-
-            <div class="mb-4 rounded-xl bg-emerald-50 px-4 py-3">
-                <p class="text-base font-extrabold text-slate-800">
-                    Rp {{ number_format($dummy['collected'], 0, ',', '.') }}
-                    <span class="text-sm font-normal text-slate-400">terkumpul</span>
-                </p>
-                <p class="text-xs text-slate-400 mt-0.5">dari target Rp {{ number_format($dummy['target'], 0, ',', '.') }}</p>
-            </div>
-
-            <div class="mt-auto flex gap-2">
-                <a href="{{ $dummy['slug'] ? route('campaigns.show', $dummy['slug']) : '#' }}"
-                   class="flex-1 rounded-xl bg-emerald-600 py-2.5 text-center text-sm font-bold text-white hover:bg-emerald-700 transition">
-                    💚 Donasi Sekarang
-                </a>
-                <a href="{{ $dummy['slug'] ? route('campaigns.show', $dummy['slug']) : '#' }}"
-                   class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 hover:border-emerald-400 hover:text-emerald-600 transition">
-                    Detail
-                </a>
-            </div>
-        </div>
-    </article>
-    @endforeach
     @endforelse
 </div>
 

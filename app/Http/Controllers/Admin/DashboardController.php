@@ -27,7 +27,7 @@ class DashboardController extends Controller
                 'pendingCampaigns' => Campaign::where('status', 'pending')->count(),
                 'verifiedDonations' => Donation::where('status', 'verified')->sum('amount'),
                 'pendingDonations' => Donation::where('status', 'waiting')->count(),
-                'donors' => User::whereHas('role', fn ($query) => $query->where('slug', 'donor'))->count(),
+                'donors' => User::whereHas('role', fn ($query) => $query->whereIn('slug', ['user', 'donor']))->count(),
                 'fundraisers' => User::whereHas('role', fn ($query) => $query->where('slug', 'fundraiser'))->count(),
             ],
             'pendingCampaigns' => Campaign::with(['category', 'fundraiser'])
