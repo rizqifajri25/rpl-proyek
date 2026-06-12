@@ -120,7 +120,7 @@
                             <p class="font-bold text-slate-800">{{ $donation->donor_name }}</p>
                             <p class="font-extrabold text-emerald-700">Rp {{ number_format($donation->amount, 0, ',', '.') }}</p>
                         </div>
-                        @if($donation->message)<p class="mt-2 text-sm italic text-slate-600">“{{ $donation->message }}”</p>@endif
+                        @if($donation->message)<p class="mt-2 text-sm italic text-slate-600">“{{ trim(preg_replace('/\[Metode:.*?\]|\[HP:.*?\]/', '', $donation->message)) }}”</p>@endif
                     </div>
                 @empty
                     <p class="rounded-2xl bg-slate-50 p-4 text-sm text-slate-500">Jadilah donatur pertama untuk campaign ini.</p>

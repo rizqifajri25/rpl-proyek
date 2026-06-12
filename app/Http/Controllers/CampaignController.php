@@ -50,4 +50,15 @@ class CampaignController extends Controller
         $this->donations->store($campaign, $request->validated(), $request->user()?->id);
         return back()->with('success', 'Donasi diterima. Admin akan memverifikasi bukti transfer Anda.');
     }
-}
+    public function detail_penggalangan(string $slug)
+    {
+        $campaign = Campaign::where('slug', $slug)->firstOrFail();
+        return view('user.detail-penggalangan', compact('campaign'));
+    }
+
+    public function donasi(Request $request, string $slug)
+    {
+        $campaign = Campaign::where('slug', $slug)->firstOrFail();
+        return view('user.donasi', compact('campaign'));
+    }
+    }

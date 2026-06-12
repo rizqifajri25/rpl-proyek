@@ -26,6 +26,16 @@
                 <a class="flex rounded-xl px-4 py-3 font-semibold hover:bg-white/10" href="<?php echo e(route('home')); ?>">Lihat Website</a>
             </nav>
             <div class="border-t border-white/10 p-4 text-sm text-emerald-100">
+                <div class="h-12 w-12 rounded-full border border-white/20 overflow-hidden bg-white/10 flex items-center justify-center mb-3">
+                    <?php if(auth()->user()->avatar_path): ?>
+                        <img src="<?php echo e(Storage::url(auth()->user()->avatar_path)); ?>" alt="Avatar" class="h-full w-full object-cover">
+                    <?php else: ?>
+                        <span class="text-sm font-bold text-emerald-250">
+                            <?php echo e(collect(explode(' ', auth()->user()->name))->map(fn($n) => mb_substr($n, 0, 1))->take(2)->join('')); ?>
+
+                        </span>
+                    <?php endif; ?>
+                </div>
                 <p class="font-semibold"><?php echo e(auth()->user()->name); ?></p><p><?php echo e(auth()->user()->email); ?></p>
                 <form class="mt-4" method="post" action="<?php echo e(auth()->user()->isRole('admin') ? route('admin.logout') : route('logout')); ?>"><?php echo csrf_field(); ?><button class="w-full rounded-xl bg-white/10 px-4 py-2 font-semibold hover:bg-white/20">Logout</button></form>
             </div>

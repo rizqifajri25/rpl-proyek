@@ -13,7 +13,7 @@ class User extends Authenticatable implements MustVerifyEmail
 {
     use HasFactory, Notifiable;
 
-    protected $fillable = ['name', 'email', 'password', 'role_id', 'phone', 'address'];
+    protected $fillable = ['name', 'email', 'password', 'role_id', 'phone', 'address', 'avatar_path', 'is_active', 'deactivated_reason', 'deactivation_duration', 'appeal_reason', 'appeal_status'];
     protected $hidden = ['password', 'remember_token'];
     protected function casts(): array { return ['email_verified_at' => 'datetime', 'password' => 'hashed']; }
 

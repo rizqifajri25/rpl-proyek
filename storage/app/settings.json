@@ -1,0 +1,8 @@
+{
+    "platform_name": "Sumsel Peduli",
+    "contact_email": "kontak@sumselpeduli.org",
+    "contact_phone": "081234567890",
+    "min_donation": 10000,
+    "platform_fee_percent": 5,
+    "maintenance_mode": false
+}

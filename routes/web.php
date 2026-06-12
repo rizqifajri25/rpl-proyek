@@ -32,6 +32,8 @@ Route::middleware(['auth', 'throttle:120,1'])->group(function () {
  
     // Dashboard user (donor/fundraiser)
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
+    Route::get('/deactivated', [\App\Http\Controllers\Admin\UserController::class, 'deactivatedScreen'])->name('deactivated');
+    Route::post('/deactivated/appeal', [\App\Http\Controllers\Admin\UserController::class, 'submitAppeal'])->name('deactivated.appeal');
  
     // Download sertifikat donasi
     Route::get('/certificates/{certificate}/download', [CertificateController::class, 'download'])
@@ -85,9 +87,17 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::patch('donations/{donation}/verify', [DonationVerificationController::class, 'verify'])->name('donations.verify');
  
         Route::get('certificates', [CertificateController::class, 'index'])->name('certificates.index');
-        Route::view('reports', 'admin.placeholder', ['pageTitle' => 'Laporan', 'pageDescription' => 'Ringkasan laporan transparansi dan net-worth campaign.'])->name('reports.index');
-        Route::view('users', 'admin.placeholder', ['pageTitle' => 'Pengguna', 'pageDescription' => 'Halaman pengelolaan user, fundraiser, dan admin.'])->name('users.index');
-        Route::view('settings', 'admin.placeholder', ['pageTitle' => 'Pengaturan', 'pageDescription' => 'Halaman pengaturan platform dan konfigurasi notifikasi.'])->name('settings.index');
+        Route::get('reports', [\App\Http\Controllers\Admin\DonationReportController::class, 'index'])->name('reports.index');
+        Route::delete('donations/{donation}', [\App\Http\Controllers\Admin\DonationReportController::class, 'destroy'])->name('donations.destroy');
+        Route::get('users', [\App\Http\Controllers\Admin\UserController::class, 'index'])->name('users.index');
+        Route::patch('users/{user}/activate', [\App\Http\Controllers\Admin\UserController::class, 'activate'])->name('users.activate');
+        Route::patch('users/{user}/deactivate', [\App\Http\Controllers\Admin\UserController::class, 'deactivate'])->name('users.deactivate');
+        Route::patch('users/{user}/appeal/approve', [\App\Http\Controllers\Admin\UserController::class, 'approveAppeal'])->name('users.appeal.approve');
+        Route::patch('users/{user}/appeal/reject', [\App\Http\Controllers\Admin\UserController::class, 'rejectAppeal'])->name('users.appeal.reject');
+        Route::delete('users/{user}', [\App\Http\Controllers\Admin\UserController::class, 'destroy'])->name('users.destroy');
+
+        Route::get('settings', [\App\Http\Controllers\Admin\SettingController::class, 'index'])->name('settings.index');
+        Route::post('settings', [\App\Http\Controllers\Admin\SettingController::class, 'update'])->name('settings.update');
         Route::post('certificates/donations/{donation}/generate', [CertificateController::class, 'generate'])->name('certificates.generate');
         Route::post('certificates/{certificate}/regenerate', [CertificateController::class, 'regenerate'])->name('certificates.regenerate');
         Route::post('certificates/{certificate}/email', [CertificateController::class, 'email'])
