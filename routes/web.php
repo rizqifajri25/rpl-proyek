@@ -10,6 +10,9 @@ use App\Http\Controllers\User\DonorController;
 use App\Http\Controllers\Fundraiser\CampaignController as FundraiserCampaignController;
 use App\Http\Controllers\Auth\AdminSessionController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Mail; //resend
+use Illuminate\Support\Facades\Http;
+
  
 // ============================================================
 // BAGIAN USER / PENGGALANG DANA (localhost:8000/)
@@ -104,4 +107,5 @@ Route::prefix('admin')->name('admin.')->group(function () {
             ->name('certificates.email');
     });
 });
+
  

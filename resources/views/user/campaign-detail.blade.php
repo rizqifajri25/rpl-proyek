@@ -146,7 +146,7 @@
                                 {{ $donation->donor_name ?: 'Donatur Anonim' }}
                             </p>
                             @if($donation->message)
-                                <p class="text-xs text-slate-500 italic">"{{ $donation->message }}"</p>
+                                <p class="text-xs text-slate-500 italic">"{{ trim(preg_replace('/\[Metode:.*?\]|\[HP:.*?\]/', '', $donation->message)) }}"</p>
                             @endif
                         </div>
                         <div class="text-right">

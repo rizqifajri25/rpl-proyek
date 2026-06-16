@@ -27,7 +27,10 @@
             </nav>
             <div class="border-t border-white/10 p-4 text-sm text-emerald-100">
                 <div class="h-12 w-12 rounded-full border border-white/20 overflow-hidden bg-white/10 flex items-center justify-center mb-3">
-                    @if(auth()->user()->avatar_path)
+                    @if(
+                        auth()->user()->avatar_path &&
+                        Storage::disk('public')->exists(auth()->user()->avatar_path)
+                    )
                         <img src="{{ Storage::url(auth()->user()->avatar_path) }}" alt="Avatar" class="h-full w-full object-cover">
                     @else
                         <span class="text-sm font-bold text-emerald-250">

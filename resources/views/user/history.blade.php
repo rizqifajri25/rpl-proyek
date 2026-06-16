@@ -47,7 +47,7 @@
                         · via {{ $donation->proof->bank_name ?? '-' }}
                     </p>
                     @if($donation->message)
-                        <p class="mt-1 text-xs italic text-slate-500">"{{ $donation->message }}"</p>
+                        <p class="mt-1 text-xs italic text-slate-500">"{{ trim(preg_replace('/\[Metode:.*?\]|\[HP:.*?\]/', '', $donation->message)) }}"</p>
                     @endif
                 </div>
 
